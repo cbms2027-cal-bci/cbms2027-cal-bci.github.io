@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEEE CBMS 2027 Special Track — Continual &amp; Adaptive Learning for Biomedical Signals and Medical AI</title>
+<meta name="description" content="IEEE CBMS 2027 Special Track on Continual and Adaptive Learning for Biomedical Signals and Medical AI, with a dedicated focus on affective BCIs, EEG, and cross-subject/cross-session robustness. Rome, Italy, 23-25 June 2027.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-glyph" viewBox="0 0 36 24" aria-hidden="true">
+        <path d="M2 13 H7 L10 5 L14 19 L18 8 L21 13 H25" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 13 A5 5 0 1 1 30 18" fill="none" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="30" cy="13" r="2.2" fill="var(--accent)"/>
+      </svg>
+      CBMS 2027 <span>Special Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#scope">Scope</a>
+      <a href="#topics">Topics</a>
+      <a href="#dates">Dates</a>
+      <a href="#organizers">Team</a>
+      <a class="nav-action" href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer">Official CBMS Site</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">40th IEEE CBMS 2027 · Special Track · Rome, Italy</div>
+        <h1>Continual and Adaptive Learning for Biomedical Signals and Medical AI</h1>
+        <p class="hero-sub">A dedicated focus on affective BCIs, EEG, and cross-subject/cross-session robustness — bridging continual learning, nonstationary physiological signals, and trustworthy clinical AI.</p>
+
+        <div class="hero-actions">
+          <a class="btn" href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer">Official CBMS 2027 CFP</a>
+          <a class="btn btn-outline" href="#dates">Submission &amp; Dates</a>
+          <button class="btn btn-outline" id="copyCfpBtn" type="button">Copy CFP Summary</button>
+        </div>
+
+        <dl class="facts-strip">
+          <div class="fact-item">
+            <dt>Paper Submission</dt>
+            <dd>20 January 2027<span>Regular (6p) · Short (4p) · Poster (2p)</span></dd>
+          </div>
+          <div class="fact-item">
+            <dt>Notification</dt>
+            <dd>5 March 2027<span>Camera-ready: 15 March 2027</span></dd>
+          </div>
+          <div class="fact-item">
+            <dt>Conference</dt>
+            <dd>23–25 June 2027<span>Rome, Italy</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
+        <div class="rome-artwork-card">
+          <img src="img/colosseum-rome.jpg" alt="Artistic watercolor and architectural line illustration of the Colosseum in Rome">
+          <div class="rome-artwork-caption">
+            <span>Colosseum · Rome, Italy</span>
+            <span>IEEE CBMS 2027 Host City</span>
+          </div>
+        </div>
+
+        <div class="pillars-row">
+          <a class="pillar-card" href="#topics" data-jump-cat="continual">
+            <div>
+              <span class="pillar-num">1</span>
+              <h3>Continual &amp; Adaptive</h3>
+              <p>Sequential shifts, rehearsal, distillation &amp; foundation model adaptation.</p>
+            </div>
+            <div class="pillar-tags"><span>Concept Drift</span><span>PEFT</span></div>
+          </a>
+
+          <a class="pillar-card" href="#topics" data-jump-cat="bci">
+            <div>
+              <span class="pillar-num">2</span>
+              <h3>Affective BCIs &amp; EEG</h3>
+              <p>Cross-subject, cross-session &amp; cross-device physiological robustness.</p>
+            </div>
+            <div class="pillar-tags"><span>Affective BCI</span><span>EEG / ECG</span></div>
+          </a>
+
+          <a class="pillar-card" href="#topics" data-jump-cat="trustworthy">
+            <div>
+              <span class="pillar-num">3</span>
+              <h3>Trustworthy Clinical AI</h3>
+              <p>Calibration, uncertainty, explainability, privacy &amp; clinical validation.</p>
+            </div>
+            <div class="pillar-tags"><span>Calibration</span><span>Privacy</span></div>
+          </a>
+        </div>
+
+        <div class="roman-seal-wrap">
+          <button class="seal-btn" id="sealToggleBtn" type="button">
+            <svg class="seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="50" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">ROME</text>
+            </svg>
+            <span>Colosseum Motif · Rome 2027</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="scope">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Scope &amp; Motivation</h2>
+        <p class="sec-lead">Bridging algorithmic continual learning and affective neurotechnology under real-world clinical and physiological nonstationarity.</p>
+      </div>
+      <div class="scope-grid">
+        <article class="card">
+          <h3>Why Continual &amp; Adaptive Medical AI?</h3>
+          <p>Biomedical AI systems must remain reliable as patients, recording sessions, devices, clinical protocols, and data distributions evolve. Yet most models are still trained and evaluated under static-data assumptions. This Special Track invites work on learning from sequential, partially labeled, or shifting data while retaining clinically relevant knowledge.</p>
+        </article>
+        <article class="card">
+          <h3>Affective BCIs &amp; Cross-Subject Robustness</h3>
+          <p>We especially welcome EEG-based affective computing, affective brain-computer interfaces (BCIs), and robust adaptation across subjects, sessions, and acquisition conditions. Submissions should offer sound methods and careful evaluation of adaptation, forgetting, generalization, computational efficiency, and practical clinical reliability.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Topics of Interest</h2>
+        <p class="sec-lead">Original, unpublished research across continual learning, affective BCIs, multimodal signals, and trustworthy deployment.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter topics by category">
+        <button class="filter-btn active" data-filter="all" type="button">All Topics (9)</button>
+        <button class="filter-btn" data-filter="continual" type="button">Continual &amp; Adaptive Learning</button>
+        <button class="filter-btn" data-filter="bci" type="button">Affective BCI &amp; EEG</button>
+        <button class="filter-btn" data-filter="trustworthy" type="button">Trustworthy &amp; Clinical AI</button>
+      </div>
+
+      <div class="topics-grid" id="topicsGrid"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="dates">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Important Dates &amp; Submission</h2>
+        <p class="sec-lead">Submissions follow the official IEEE CBMS 2027 submission system, IEEE conference template, and research-ethics requirements.</p>
+      </div>
+
+      <div class="dates-grid">
+        <div class="date-card highlight">
+          <div class="date-label">Paper Submission</div>
+          <div class="date-val">20 Jan 2027</div>
+          <div class="date-note">Official CBMS 2027 portal (URL TBA on conference site)</div>
+        </div>
+        <div class="date-card">
+          <div class="date-label">Acceptance Notification</div>
+          <div class="date-val">5 Mar 2027</div>
+          <div class="date-note">Peer-reviewed by Special Track PC</div>
+        </div>
+        <div class="date-card">
+          <div class="date-label">Camera-Ready</div>
+          <div class="date-val">15 Mar 2027</div>
+          <div class="date-note">IEEE conference proceedings format</div>
+        </div>
+        <div class="date-card">
+          <div class="date-label">Symposium Dates</div>
+          <div class="date-val">23–25 Jun 2027</div>
+          <div class="date-note">Rome, Italy · 40th IEEE CBMS</div>
+        </div>
+      </div>
+
+      <div class="sub-specs">
+        <div class="spec-box">
+          <strong>Page Limits (IEEE Template)</strong>
+          <span>Regular papers: up to 6 pages · Short papers: up to 4 pages · Poster papers: up to 2 pages.</span>
+        </div>
+        <div class="spec-box">
+          <strong>Submission Portal</strong>
+          <span>Portal link pending official CBMS 2027 release. Check <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--accent);">2027.cbms-conference.org</a> for updates.</span>
+        </div>
+        <div class="spec-box">
+          <strong>Potential Follow-up Journals</strong>
+          <span><em>Biomedical Signal Processing and Control</em>, <em>IEEE Journal of Biomedical and Health Informatics</em>, and <em>Big Data and Cognitive Computing (BDCC)</em> Special Issue on Emotion Recognition for BCI (pending editorial approval).</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="organizers">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Organizing Team &amp; Committee</h2>
+        <p class="sec-lead">International organizing team and Program Committee spanning biomedical signal processing, continual learning, and affective BCIs.</p>
+      </div>
+
+      <h3 style="margin-bottom:14px;font-size:1.05rem;">Special Track Organizers</h3>
+      <div class="org-grid">
+        <div class="person-card">
+          <div class="avatar">LH</div>
+          <div class="person-info">
+            <b>Libo Huang</b>
+            <span>Institute of Computing Technology, Chinese Academy of Sciences, China</span>
+            <p class="person-bio">Associate Professor. Focuses on continual &amp; adaptive learning, knowledge retention, and multimodal perception. NeurIPS 2026 Top Area Chair.</p>
+            <div class="person-links"><a href="mailto:huanglibo@ict.ac.cn">Email</a></div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="avatar">WL</div>
+          <div class="person-info">
+            <b>Wing-Kuen Ling</b>
+            <span>Tsientang Institute for Advanced Study, China</span>
+            <p class="person-bio">Tenured Professor, IET Fellow &amp; IEEE Senior Member; Chair of IEEE CAS Digital Signal Processing Technical Committee (2026–2028).</p>
+            <div class="person-links"><a href="mailto:wkling@tias.ac.cn">Email</a></div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="avatar"><img src="img/daniele-lozzi.jpg" alt="Daniele Lozzi"></div>
+          <div class="person-info">
+            <b>Daniele Lozzi</b>
+            <span>University of L'Aquila, L'Aquila, Italy</span>
+            <p class="person-bio">Postdoctoral Fellow (Dept. of Life, Health and Environmental Sciences). BSc &amp; MSc in Psychology and PhD in ICT from the University of L'Aquila. Researches Neuroinformatics, Affective Computing, BCI, EEG, and Eye-Tracking.</p>
+            <div class="person-links"><a href="https://orcid.org/0000-0002-6180-5131" target="_blank" rel="noopener noreferrer">ORCID</a><a href="mailto:daniele.lozzi@univaq.it">Email</a></div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="avatar"><img src="img/alessio-fagioli.jpg" alt="Alessio Fagioli"></div>
+          <div class="person-info">
+            <b>Alessio Fagioli</b>
+            <span>Saint Camillus International University of Health Sciences (UniCamillus), Rome, Italy</span>
+            <p class="person-bio">Associate Professor of Computer Science (Via di Sant'Alessandro 8, 00131 Roma). Researches Computer Vision, Machine Learning, Deep Learning, Signal Processing, and Neuroscience-inspired AI for Affective Computing and Biomedical Informatics.</p>
+            <div class="person-links"><a href="https://orcid.org/0000-0002-8111-9120" target="_blank" rel="noopener noreferrer">ORCID</a><a href="https://unicamillus.org/" target="_blank" rel="noopener noreferrer">UniCamillus</a><a href="mailto:alessio.fagioli@unicamillus.org">Email</a></div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="avatar">AM</div>
+          <div class="person-info">
+            <b>Alicia Merayo Corcoba</b>
+            <span>Universidad de León, León, Spain</span>
+            <p class="person-bio">Assistant Professor (Dept. of Mechanical, Informatics and Aerospace Engineering) &amp; ALBA group member. Researches AI, ML, and Biomedical Data Analytics.</p>
+            <div class="person-links"><a href="mailto:amerc@unileon.es">Email</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:14px;font-size:1.05rem;">Program Committee <span style="font-weight:400;font-size:0.86rem;color:var(--muted);">(17 International Members)</span></h3>
+      <div class="pc-grid" id="pcGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div><strong>IEEE CBMS 2027 Special Track</strong> — Continual and Adaptive Learning for Biomedical Signals and Medical AI</div>
+    <div><a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Official CBMS 2027 Call for Papers</a> · 23–25 June 2027, Rome, Italy</div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Rome Colosseum · IEEE CBMS 2027</h3>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
