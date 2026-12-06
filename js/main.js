@@ -13,25 +13,26 @@ const TOPICS = [
 const PC_MEMBERS = [
   { name: "Zhulin An", aff: "Chinese Academy of Sciences, China", area: "Continual Learning, Efficient AI" },
   { name: "Adrian Bors", aff: "University of York, UK", area: "Image Processing, AI" },
+  { name: "Marco Cascio", aff: "Link Campus University, Italy", area: "Affective BCI & Medical AI" },
+  { name: "Carlo Centofanti", aff: "University of L'Aquila, Italy", area: "Affective BCI & Medical AI" },
+  { name: "Andrea D'Ascenzo", aff: "Gran Sasso Science Institute, Italy", area: "Affective BCI & Medical AI" },
   { name: "Lu Gan", aff: "Brunel University of London, UK", area: "Signal Processing, Compressed Sensing" },
   { name: "Lingyue Hu", aff: "Guangzhou City Polytechnic, China", area: "Biomedical Signal Processing" },
   { name: "Yuxin Lin", aff: "Shantou University, China", area: "Medical Image Analysis" },
   { name: "Steve Ling", aff: "University of Technology Sydney, Australia", area: "Medical Imaging, AI" },
   { name: "Xialei Liu", aff: "Nankai University, China", area: "Continual Learning, Adaptive Learning" },
+  { name: "Giulia Pieramico", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
+   { name: "Matteo Polsinelli", aff: "Università degli Studi Internazionali di Roma, Italy", area: "Affective BCI & Medical AI" },
+  { name: "Domenico Voso", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
   { name: "Liyuan Wang", aff: "Tsinghua University, China", area: "Continual Learning, NeuroAI" },
   { name: "Fei Yang", aff: "Nankai University, China", area: "Computer Vision, AI" },
   { name: "Xiaoben Zheng", aff: "Guangdong Ocean University, China", area: "Brain-Computer Interface" },
-  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing" },
-  { name: "Marco Cascio", aff: "Link Campus University, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Carlo Centofanti", aff: "University of L'Aquila, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Domenico Voso", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Giulia Pieramico", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Matteo Polsinelli", aff: "Università degli Studi Internazionali di Roma, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Andrea D'Ascenzo", aff: "Gran Sasso Science Institute, Italy", area: "Affective BCI & Medical AI" }
+  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing" }, 
 ];
 
 function renderTopics(filter = "all") {
   const grid = document.getElementById("topicsGrid");
+  if (!grid) return;
   grid.innerHTML = "";
   TOPICS.forEach((t, idx) => {
     const match = filter === "all" || t.cats.includes(filter);
@@ -50,6 +51,7 @@ function renderTopics(filter = "all") {
 
 function renderPC() {
   const grid = document.getElementById("pcGrid");
+  if (!grid) return;
   grid.innerHTML = PC_MEMBERS.map(m => `
     <div class="pc-item">
       <b>${m.name}</b>
@@ -61,6 +63,7 @@ function renderPC() {
 
 function showToast(msg) {
   const el = document.getElementById("toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(window._toastTimer);
@@ -68,14 +71,23 @@ function showToast(msg) {
 }
 
 function openModal(title, html) {
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalBody").innerHTML = html;
-  document.getElementById("infoModal").classList.add("open");
+  const modal = document.getElementById("infoModal");
+  const titleEl = document.getElementById("modalTitle");
+  const bodyEl = document.getElementById("modalBody");
+  if (!modal || !titleEl || !bodyEl) return;
+  titleEl.textContent = title;
+  bodyEl.innerHTML = html;
+  modal.classList.add("open");
 }
 
 function closeModal() {
-  document.getElementById("infoModal").classList.remove("open");
+  const modal = document.getElementById("infoModal");
+  if (modal) modal.classList.remove("open");
 }
+
+// Render content immediately
+renderTopics("all");
+renderPC();
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -93,20 +105,26 @@ document.querySelectorAll("[data-jump-cat]").forEach(el => {
   });
 });
 
-document.getElementById("sealToggleBtn").addEventListener("click", () => {
-  openModal("Rome Colosseum · IEEE CBMS 2027", `
-    <p style="font-size:0.94rem;color:var(--soft);line-height:1.6;">Hosted in <strong>Rome, Italy</strong> (23–25 June 2027), the 40th IEEE International Symposium on Computer-Based Medical Systems Special Track draws visual inspiration from the <strong>Colosseum's enduring travertine arcades</strong>—symbolizing how continual and adaptive medical AI systems retain clinical knowledge and remain resilient across evolving patients, devices, and environments.</p>
-  `);
-});
+const sealBtn = document.getElementById("sealToggleBtn");
+if (sealBtn) {
+  sealBtn.addEventListener("click", () => {
+    openModal("Rome Colosseum · IEEE CBMS 2027", `
+      <p style="font-size:0.94rem;color:var(--soft);line-height:1.6;">Hosted in <strong>Rome, Italy</strong> (23–25 June 2027), the 40th IEEE International Symposium on Computer-Based Medical Systems Special Track draws visual inspiration from the <strong>Colosseum's enduring travertine arcades</strong>, symbolizing how continual and adaptive medical AI systems retain clinical knowledge and remain resilient across evolving patients, devices, and environments.</p>
+    `);
+  });
+}
 
-document.getElementById("copyCfpBtn").addEventListener("click", () => {
-  const summary = "IEEE CBMS 2027 Special Track: Continual and Adaptive Learning for Biomedical Signals and Medical AI (Focus: Affective BCIs, EEG, Cross-Subject Robustness). Dates: Paper submission 20 Jan 2027 | Notification 5 Mar 2027 | Camera-ready 15 Mar 2027 | Conference 23-25 Jun 2027, Rome, Italy. Info: https://2027.cbms-conference.org/call-for-papers";
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(summary).then(() => showToast("CFP summary copied!")).catch(() => fallbackCopy(summary));
-  } else {
-    fallbackCopy(summary);
-  }
-});
+const copyCfpBtn = document.getElementById("copyCfpBtn");
+if (copyCfpBtn) {
+  copyCfpBtn.addEventListener("click", () => {
+    const summary = "IEEE CBMS 2027 Special Track: Continual and Adaptive Learning for Biomedical Signals and Medical AI (Focus: Affective BCIs, EEG, Cross-Subject Robustness). Dates: Paper submission 20 Jan 2027 | Notification 5 Mar 2027 | Camera-ready 15 Mar 2027 | Conference 23-25 Jun 2027, Rome, Italy. Info: https://2027.cbms-conference.org/call-for-papers";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).then(() => showToast("CFP summary copied!")).catch(() => fallbackCopy(summary));
+    } else {
+      fallbackCopy(summary);
+    }
+  });
+}
 
 function fallbackCopy(text) {
   const ta = document.createElement("textarea");
@@ -117,10 +135,12 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-document.getElementById("infoModal").addEventListener("click", (e) => {
-  if (e.target.id === "infoModal") closeModal();
-});
+const closeModalBtn = document.getElementById("closeModalBtn");
+if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
 
-renderTopics("all");
-renderPC();
+const infoModal = document.getElementById("infoModal");
+if (infoModal) {
+  infoModal.addEventListener("click", (e) => {
+    if (e.target.id === "infoModal") closeModal();
+  });
+}
