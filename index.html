@@ -5,10 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IEEE CBMS 2027 Special Track — Continual &amp; Adaptive Learning for Biomedical Signals and Medical AI</title>
 <meta name="description" content="IEEE CBMS 2027 Special Track on Continual and Adaptive Learning for Biomedical Signals and Medical AI, with a dedicated focus on affective BCIs, EEG, and cross-subject/cross-session robustness. Rome, Italy, 23-25 June 2027.">
+<link rel="canonical" href="https://cbms2027-cal-bci.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IEEE CBMS 2027 Special Track">
+<meta property="og:title" content="Continual and Adaptive Learning for Biomedical Signals and Medical AI | IEEE CBMS 2027">
+<meta property="og:description" content="Special Track on continual and adaptive medical AI, affective BCIs, EEG, and cross-subject robustness. 23–25 June 2027, Rome, Italy.">
+<meta property="og:url" content="https://cbms2027-cal-bci.github.io/">
+<meta property="og:image" content="https://cbms2027-cal-bci.github.io/img/colosseum-rome.jpg">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Watercolor and architectural illustration of the Colosseum in Rome">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEEE CBMS 2027 — Continual and Adaptive Medical AI">
+<meta name="twitter:description" content="Special Track on biomedical signals, affective BCIs, EEG, and trustworthy clinical AI. 23–25 June 2027, Rome, Italy.">
+<meta name="twitter:image" content="https://cbms2027-cal-bci.github.io/img/colosseum-rome.jpg">
+<meta name="twitter:image:alt" content="Watercolor and architectural illustration of the Colosseum in Rome">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23fbfbf8'/%3E%3Cg transform='translate(0,6)'%3E%3Cpath d='M2 13 H7 L10 5 L14 19 L18 8 L21 13 H25' fill='none' stroke='%232136f5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 13 A5 5 0 1 1 30 18' fill='none' stroke='%23b83a2d' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='13' r='2.3' fill='%232136f5'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to main content</a>
 
 <header class="top-bar">
   <div class="top-inner">
@@ -21,7 +37,8 @@
       CBMS 2027 <span>Special Track</span>
     </a>
 
-    <nav class="nav-links" aria-label="Section navigation">
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="sectionNav" aria-expanded="false" hidden>Menu</button>
+    <nav class="nav-links" id="sectionNav" aria-label="Section navigation">
       <a href="#scope">Scope</a>
       <a href="#topics">Topics</a>
       <a href="#dates">Dates</a>
@@ -31,7 +48,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -42,7 +59,7 @@
         <div class="hero-actions">
           <a class="btn" href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer">Official CBMS 2027 CFP</a>
           <a class="btn btn-outline" href="#dates">Submission &amp; Dates</a>
-          <button class="btn btn-outline" id="copyCfpBtn" type="button">Copy CFP Summary</button>
+          <button class="btn btn-outline" id="copyCfpBtn" type="button" hidden>Copy CFP Summary</button>
         </div>
 
         <dl class="facts-strip">
@@ -63,7 +80,7 @@
 
       <div>
         <div class="rome-artwork-card">
-          <img src="img/colosseum-rome.jpg" alt="Artistic watercolor and architectural line illustration of the Colosseum in Rome">
+          <img src="img/colosseum-rome.jpg" width="1376" height="768" decoding="async" fetchpriority="high" alt="Artistic watercolor and architectural line illustration of the Colosseum in Rome">
           <div class="rome-artwork-caption">
             <span>Colosseum · Rome, Italy</span>
             <span>IEEE CBMS 2027 Host City</span>
@@ -100,7 +117,7 @@
         </div>
 
         <div class="roman-seal-wrap">
-          <button class="seal-btn" id="sealToggleBtn" type="button">
+          <button class="seal-btn" id="sealToggleBtn" type="button" aria-haspopup="dialog" aria-controls="infoModal" hidden>
             <svg class="seal-svg" viewBox="0 0 100 100" aria-hidden="true">
               <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
               <text x="50" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">ROME</text>
@@ -138,14 +155,79 @@
         <p class="sec-lead">Original, unpublished research across continual learning, affective BCIs, multimodal signals, and trustworthy deployment.</p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter topics by category">
-        <button class="filter-btn active" data-filter="all" type="button">All Topics (9)</button>
-        <button class="filter-btn" data-filter="continual" type="button">Continual &amp; Adaptive Learning</button>
-        <button class="filter-btn" data-filter="bci" type="button">Affective BCI &amp; EEG</button>
-        <button class="filter-btn" data-filter="trustworthy" type="button">Trustworthy &amp; Clinical AI</button>
+      <div class="filter-bar" role="group" aria-label="Filter topics by category" hidden>
+        <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true" aria-controls="topicsGrid">All Topics (9)</button>
+        <button class="filter-btn" data-filter="continual" type="button" aria-pressed="false" aria-controls="topicsGrid">Continual &amp; Adaptive Learning</button>
+        <button class="filter-btn" data-filter="bci" type="button" aria-pressed="false" aria-controls="topicsGrid">Affective BCI &amp; EEG</button>
+        <button class="filter-btn" data-filter="trustworthy" type="button" aria-pressed="false" aria-controls="topicsGrid">Trustworthy &amp; Clinical AI</button>
       </div>
 
-      <div class="topics-grid" id="topicsGrid"></div>
+      <p class="sr-only" id="topicsStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="topics-grid" id="topicsGrid">
+        <article class="topic-card" data-categories="continual">
+          <div>
+            <div class="topic-index">TOPIC 01</div>
+            <h3 class="topic-title">Continual, lifelong, class-incremental, and online learning for biomedical signals and medical AI</h3>
+          </div>
+          <span class="topic-cat">Continual &amp; Adaptive</span>
+        </article>
+        <article class="topic-card" data-categories="bci">
+          <div>
+            <div class="topic-index">TOPIC 02</div>
+            <h3 class="topic-title">Affective BCIs, EEG-based emotion or affect recognition, and adaptive neurotechnology</h3>
+          </div>
+          <span class="topic-cat">Affective BCI &amp; EEG</span>
+        </article>
+        <article class="topic-card" data-categories="continual bci">
+          <div>
+            <div class="topic-index">TOPIC 03</div>
+            <h3 class="topic-title">Cross-subject, cross-session, cross-device, and cross-site adaptation and evaluation</h3>
+          </div>
+          <span class="topic-cat">Cross-Subject / Session</span>
+        </article>
+        <article class="topic-card" data-categories="bci trustworthy">
+          <div>
+            <div class="topic-index">TOPIC 04</div>
+            <h3 class="topic-title">Robust representation learning under inter-patient variability, noisy signals, and limited labels</h3>
+          </div>
+          <span class="topic-cat">Robust Representation</span>
+        </article>
+        <article class="topic-card" data-categories="continual">
+          <div>
+            <div class="topic-index">TOPIC 05</div>
+            <h3 class="topic-title">Concept drift, nonstationarity, knowledge retention, rehearsal, and distillation</h3>
+          </div>
+          <span class="topic-cat">Concept Drift &amp; Retention</span>
+        </article>
+        <article class="topic-card" data-categories="continual trustworthy">
+          <div>
+            <div class="topic-index">TOPIC 06</div>
+            <h3 class="topic-title">Adaptive foundation models and parameter-efficient learning for medical applications</h3>
+          </div>
+          <span class="topic-cat">Foundation Models</span>
+        </article>
+        <article class="topic-card" data-categories="bci trustworthy">
+          <div>
+            <div class="topic-index">TOPIC 07</div>
+            <h3 class="topic-title">Multimodal learning (EEG, ECG, imaging, clinical data), clinical assistive applications, and occupational workload monitoring</h3>
+          </div>
+          <span class="topic-cat">Multimodal &amp; Clinical</span>
+        </article>
+        <article class="topic-card" data-categories="continual trustworthy">
+          <div>
+            <div class="topic-index">TOPIC 08</div>
+            <h3 class="topic-title">Calibration-efficient, personalized, and genuinely online (closed-loop) evaluations with lightweight models for wearable devices</h3>
+          </div>
+          <span class="topic-cat">Closed-Loop Wearables</span>
+        </article>
+        <article class="topic-card" data-categories="trustworthy">
+          <div>
+            <div class="topic-index">TOPIC 09</div>
+            <h3 class="topic-title">Uncertainty quantification, selective abstention for safety-critical decisions, explainability, privacy, and clinical validation</h3>
+          </div>
+          <span class="topic-cat">Uncertainty &amp; Safety</span>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -189,8 +271,8 @@
           <span>Portal link pending official CBMS 2027 release. Check <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--accent);">2027.cbms-conference.org</a> for updates.</span>
         </div>
         <div class="spec-box">
-          <strong>Potential Follow-up Journals</strong>
-          <span><em>Biomedical Signal Processing and Control</em>, <em>IEEE Journal of Biomedical and Health Informatics</em>, and <em>Big Data and Cognitive Computing (BDCC)</em> Special Issue on Emotion Recognition for BCI (pending editorial approval).</span>
+          <strong>Journal Extensions</strong>
+          <span><em>Big Data and Cognitive Computing</em> Special Issue on Emotion Recognition for Brain-Computer Interface (pending Editorial Board approval).</span>
         </div>
       </div>
     </div>
@@ -206,7 +288,7 @@
       <h3 style="margin-bottom:14px;font-size:1.05rem;">Special Track Organizers</h3>
       <div class="org-grid">
         <div class="person-card">
-          <div class="avatar"><img src="img/libo-huang.jpg" alt="Libo Huang"></div>
+          <div class="avatar"><img src="img/libo-huang.jpg" width="56" height="56" loading="lazy" decoding="async" alt="Libo Huang"></div>
           <div class="person-info">
             <b>Libo Huang</b>
             <span>Institute of Computing Technology, Chinese Academy of Sciences, China</span>
@@ -219,7 +301,7 @@
           </div>
         </div>
         <div class="person-card">
-          <div class="avatar"><img src="img/wing-kuen-ling.jpg" alt="Wing-Kuen Ling"></div>
+          <div class="avatar"><img src="img/wing-kuen-ling.jpg" width="56" height="56" loading="lazy" decoding="async" alt="Wing-Kuen Ling"></div>
           <div class="person-info">
             <b>Wing-Kuen Ling</b>
             <span>Tsientang Institute for Advanced Study, China</span>
@@ -231,7 +313,7 @@
           </div>
         </div>
         <div class="person-card">
-          <div class="avatar"><img src="img/daniele-lozzi.png" alt="Daniele Lozzi"></div>
+          <div class="avatar"><img src="img/daniele-lozzi.png" width="56" height="56" loading="lazy" decoding="async" alt="Daniele Lozzi"></div>
           <div class="person-info">
             <b>Daniele Lozzi</b>
             <span>University of L'Aquila, L'Aquila, Italy</span>
@@ -243,7 +325,7 @@
           </div>
         </div>
         <div class="person-card">
-          <div class="avatar"><img src="img/alessio-fagioli.jpg" alt="Alessio Fagioli"></div>
+          <div class="avatar"><img src="img/alessio-fagioli.jpg" width="56" height="56" loading="lazy" decoding="async" alt="Alessio Fagioli"></div>
           <div class="person-info">
             <b>Alessio Fagioli</b>
             <span>Saint Camillus International University of Health Sciences, Rome, Italy</span>
@@ -254,7 +336,7 @@
           </div>
         </div>
         <div class="person-card">
-          <div class="avatar"><img src="img/alicia-merayo-corcoba.png" alt="Alicia Merayo Corcoba"></div>
+          <div class="avatar"><img src="img/alicia-merayo-corcoba.png" width="56" height="56" loading="lazy" decoding="async" alt="Alicia Merayo Corcoba"></div>
           <div class="person-info">
             <b>Alicia Merayo Corcoba</b>
             <span>Universidad de León, León, Spain</span>
@@ -269,8 +351,93 @@
       </div>
 
       <h3 style="margin-bottom:14px;font-size:1.05rem;">Program Committee</h3>
-       <!-- <span style="font-weight:400;font-size:0.86rem;color:var(--muted);">(17 International Members)</span> -->
-      <div class="pc-grid" id="pcGrid"></div>
+      <div class="pc-grid" id="pcGrid">
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://oldoc.github.io/" target="_blank" rel="noopener noreferrer">Zhulin An ↗</a></b>
+          <div class="aff">Chinese Academy of Sciences, China</div>
+          <div class="area">Continual Learning, Efficient AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.cs.york.ac.uk/people/adrian" target="_blank" rel="noopener noreferrer">Adrian Bors ↗</a></b>
+          <div class="aff">University of York, UK</div>
+          <div class="area">Image Processing, AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.unilink.it/en/university/teaching-staff/marco-cascio" target="_blank" rel="noopener noreferrer">Marco Cascio ↗</a></b>
+          <div class="aff">Link Campus University, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.carlocentofanti.it/" target="_blank" rel="noopener noreferrer">Carlo Centofanti ↗</a></b>
+          <div class="aff">University of L&#x27;Aquila, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.gssi.it/people/post-doc/post-doc-computer-science/item/25895-d-ascenzo-andrea" target="_blank" rel="noopener noreferrer">Andrea D&#x27;Ascenzo ↗</a></b>
+          <div class="aff">Gran Sasso Science Institute, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.brunel.ac.uk/people/lu-gan" target="_blank" rel="noopener noreferrer">Lu Gan ↗</a></b>
+          <div class="aff">Brunel University of London, UK</div>
+          <div class="area">Signal Processing, Compressed Sensing</div>
+        </div>
+        <div class="pc-item">
+          <b>Lingyue Hu</b>
+          <div class="aff">Guangzhou City Polytechnic, China</div>
+          <div class="area">Biomedical Signal Processing</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://scholar.google.com/citations?user=mS3uZkwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Yuxin Lin ↗</a></b>
+          <div class="aff">Shantou University, China</div>
+          <div class="area">Medical Image Analysis</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://profiles.uts.edu.au/Steve.Ling" target="_blank" rel="noopener noreferrer">Steve Ling ↗</a></b>
+          <div class="aff">University of Technology Sydney, Australia</div>
+          <div class="area">Medical Imaging, AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://mmcheng.net/xliu/" target="_blank" rel="noopener noreferrer">Xialei Liu ↗</a></b>
+          <div class="aff">Nankai University, China</div>
+          <div class="area">Continual Learning, Adaptive Learning</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.ingeo.unich.it/home-pieramico-giulia-10244" target="_blank" rel="noopener noreferrer">Giulia Pieramico ↗</a></b>
+          <div class="aff">University of Chieti-Pescara, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://scholar.google.com/citations?user=qW7uO24AAAAJ&amp;hl=it" target="_blank" rel="noopener noreferrer">Matteo Polsinelli ↗</a></b>
+          <div class="aff">Università degli Studi Internazionali di Roma, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.dnisc.unich.it/visualizza.php?type=gruppo&amp;id=16443" target="_blank" rel="noopener noreferrer">Domenico Voso ↗</a></b>
+          <div class="aff">University of Chieti-Pescara, Italy</div>
+          <div class="area">Affective BCI &amp; Medical AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://lywang3081.github.io/" target="_blank" rel="noopener noreferrer">Liyuan Wang ↗</a></b>
+          <div class="aff">Tsinghua University, China</div>
+          <div class="area">Continual Learning, NeuroAI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://cc.nankai.edu.cn/2021/0323/c13621a550002/page.htm" target="_blank" rel="noopener noreferrer">Fei Yang ↗</a></b>
+          <div class="aff">Nankai University, China</div>
+          <div class="area">Computer Vision, AI</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.researchgate.net/scientific-contributions/Xiao-Ben-Zheng-2210964811" target="_blank" rel="noopener noreferrer">Xiaoben Zheng ↗</a></b>
+          <div class="aff">Guangdong Ocean University, China</div>
+          <div class="area">Brain-Computer Interface</div>
+        </div>
+        <div class="pc-item">
+          <b><a class="pc-profile" href="https://www.researchgate.net/profile/Xueling-Zhou" target="_blank" rel="noopener noreferrer">Xueling Zhou ↗</a></b>
+          <div class="aff">Dongguan University of Technology, China</div>
+          <div class="area">Signal Processing</div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -282,18 +449,20 @@
   </div>
 </footer>
 
-<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<dialog class="modal-backdrop" id="infoModal" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-head">
       <h3 id="modalTitle">Rome Colosseum · IEEE CBMS 2027</h3>
       <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
     </div>
-    <div id="modalBody"></div>
+    <div id="modalBody">
+      <p style="font-size:0.94rem;color:var(--soft);line-height:1.6;">Hosted in <strong>Rome, Italy</strong> (23–25 June 2027), the 40th IEEE International Symposium on Computer-Based Medical Systems Special Track draws visual inspiration from the <strong>Colosseum's enduring travertine arcades</strong>—symbolizing how continual and adaptive medical AI systems retain clinical knowledge and remain resilient across evolving patients, devices, and environments.</p>
+    </div>
   </div>
-</div>
+</dialog>
 
-<div class="toast" id="toast">Copied to clipboard</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
