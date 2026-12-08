@@ -1,0 +1,20 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows thumbnail cache
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE directories / swap files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local dependencies and debug logs
+node_modules/
+*.log

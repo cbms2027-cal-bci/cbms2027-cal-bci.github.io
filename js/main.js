@@ -11,23 +11,23 @@ const TOPICS = [
 ];
 
 const PC_MEMBERS = [
-  { name: "Zhulin An", aff: "Chinese Academy of Sciences, China", area: "Continual Learning, Efficient AI" },
-  { name: "Adrian Bors", aff: "University of York, UK", area: "Image Processing, AI" },
-  { name: "Marco Cascio", aff: "Link Campus University, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Carlo Centofanti", aff: "University of L'Aquila, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Andrea D'Ascenzo", aff: "Gran Sasso Science Institute, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Lu Gan", aff: "Brunel University of London, UK", area: "Signal Processing, Compressed Sensing" },
+  { name: "Zhulin An", aff: "Chinese Academy of Sciences, China", area: "Continual Learning, Efficient AI", url: "https://oldoc.github.io/" },
+  { name: "Adrian Bors", aff: "University of York, UK", area: "Image Processing, AI", url: "https://www.cs.york.ac.uk/people/adrian" },
+  { name: "Lu Gan", aff: "Brunel University of London, UK", area: "Signal Processing, Compressed Sensing", url: "https://www.brunel.ac.uk/people/lu-gan" },
   { name: "Lingyue Hu", aff: "Guangzhou City Polytechnic, China", area: "Biomedical Signal Processing" },
-  { name: "Yuxin Lin", aff: "Shantou University, China", area: "Medical Image Analysis" },
-  { name: "Steve Ling", aff: "University of Technology Sydney, Australia", area: "Medical Imaging, AI" },
-  { name: "Xialei Liu", aff: "Nankai University, China", area: "Continual Learning, Adaptive Learning" },
-  { name: "Giulia Pieramico", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
-   { name: "Matteo Polsinelli", aff: "Università degli Studi Internazionali di Roma, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Domenico Voso", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI" },
-  { name: "Liyuan Wang", aff: "Tsinghua University, China", area: "Continual Learning, NeuroAI" },
-  { name: "Fei Yang", aff: "Nankai University, China", area: "Computer Vision, AI" },
-  { name: "Xiaoben Zheng", aff: "Guangdong Ocean University, China", area: "Brain-Computer Interface" },
-  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing" }, 
+  { name: "Yuxin Lin", aff: "Shantou University, China", area: "Medical Image Analysis", url: "https://scholar.google.com/citations?user=mS3uZkwAAAAJ&hl=zh-CN" },
+  { name: "Steve Ling", aff: "University of Technology Sydney, Australia", area: "Medical Imaging, AI", url: "https://profiles.uts.edu.au/Steve.Ling" },
+  { name: "Xialei Liu", aff: "Nankai University, China", area: "Continual Learning, Adaptive Learning", url: "https://mmcheng.net/xliu/" },
+  { name: "Liyuan Wang", aff: "Tsinghua University, China", area: "Continual Learning, NeuroAI", url: "https://lywang3081.github.io/" },
+  { name: "Fei Yang", aff: "Nankai University, China", area: "Computer Vision, AI", url: "https://cc.nankai.edu.cn/2021/0323/c13621a550002/page.htm" },
+  { name: "Xiaoben Zheng", aff: "Guangdong Ocean University, China", area: "Brain-Computer Interface", url: "https://www.researchgate.net/scientific-contributions/Xiao-Ben-Zheng-2210964811" },
+  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing", url: "https://www.researchgate.net/profile/Xueling-Zhou" },
+  { name: "Marco Cascio", aff: "Link Campus University, Italy", area: "Affective BCI & Medical AI", url: "https://www.unilink.it/en/university/teaching-staff/marco-cascio" },
+  { name: "Carlo Centofanti", aff: "University of L'Aquila, Italy", area: "Affective BCI & Medical AI", url: "https://www.carlocentofanti.it/" },
+  { name: "Domenico Voso", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI", url: "https://www.dnisc.unich.it/visualizza.php?type=gruppo&id=16443" },
+  { name: "Giulia Pieramico", aff: "University of Chieti-Pescara, Italy", area: "Affective BCI & Medical AI", url: "https://www.ingeo.unich.it/home-pieramico-giulia-10244" },
+  { name: "Matteo Polsinelli", aff: "Università degli Studi Internazionali di Roma, Italy", area: "Affective BCI & Medical AI", url: "https://scholar.google.com/citations?user=qW7uO24AAAAJ&hl=it" },
+  { name: "Andrea D'Ascenzo", aff: "Gran Sasso Science Institute, Italy", area: "Affective BCI & Medical AI", url: "https://www.gssi.it/people/post-doc/post-doc-computer-science/item/25895-d-ascenzo-andrea" }
 ];
 
 function renderTopics(filter = "all") {
@@ -54,7 +54,7 @@ function renderPC() {
   if (!grid) return;
   grid.innerHTML = PC_MEMBERS.map(m => `
     <div class="pc-item">
-      <b>${m.name}</b>
+      <b>${m.url ? `<a href="${m.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">${m.name} ↗</a>` : m.name}</b>
       <div class="aff">${m.aff}</div>
       <div class="area">${m.area}</div>
     </div>
@@ -109,7 +109,7 @@ const sealBtn = document.getElementById("sealToggleBtn");
 if (sealBtn) {
   sealBtn.addEventListener("click", () => {
     openModal("Rome Colosseum · IEEE CBMS 2027", `
-      <p style="font-size:0.94rem;color:var(--soft);line-height:1.6;">Hosted in <strong>Rome, Italy</strong> (23–25 June 2027), the 40th IEEE International Symposium on Computer-Based Medical Systems Special Track draws visual inspiration from the <strong>Colosseum's enduring travertine arcades</strong>, symbolizing how continual and adaptive medical AI systems retain clinical knowledge and remain resilient across evolving patients, devices, and environments.</p>
+      <p style="font-size:0.94rem;color:var(--soft);line-height:1.6;">Hosted in <strong>Rome, Italy</strong> (23–25 June 2027), the 40th IEEE International Symposium on Computer-Based Medical Systems Special Track draws visual inspiration from the <strong>Colosseum's enduring travertine arcades</strong>—symbolizing how continual and adaptive medical AI systems retain clinical knowledge and remain resilient across evolving patients, devices, and environments.</p>
     `);
   });
 }
