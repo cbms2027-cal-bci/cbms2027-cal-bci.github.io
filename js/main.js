@@ -12,7 +12,6 @@ const TOPICS = [
 
 const PC_MEMBERS = [
   { name: "Zhulin An", aff: "Chinese Academy of Sciences, China", area: "Continual Learning, Efficient AI", url: "https://oldoc.github.io/" },
-
   { name: "Adrian Bors", aff: "University of York, UK", area: "Image Processing, AI", url: "https://www.cs.york.ac.uk/people/adrian" },
   { name: "Marco Cascio", aff: "Link Campus University, Italy", area: "Affective BCI & Medical AI", url: "https://www.unilink.it/en/university/teaching-staff/marco-cascio" },
   { name: "Carlo Centofanti", aff: "University of L'Aquila, Italy", area: "Affective BCI & Medical AI", url: "https://www.carlocentofanti.it/" },
