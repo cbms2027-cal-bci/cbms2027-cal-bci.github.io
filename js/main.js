@@ -27,7 +27,7 @@ const PC_MEMBERS = [
   { name: "Liyuan Wang", aff: "Tsinghua University, China", area: "Continual Learning, NeuroAI", url: "https://lywang3081.github.io/" },
   { name: "Fei Yang", aff: "Nankai University, China", area: "Computer Vision, AI", url: "https://cc.nankai.edu.cn/2021/0323/c13621a550002/page.htm" },
   { name: "Xiaoben Zheng", aff: "Guangdong Ocean University, China", area: "Brain-Computer Interface", url: "https://www.researchgate.net/scientific-contributions/Xiao-Ben-Zheng-2210964811" },
-  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing", url: "https://www.researchgate.net/profile/Xueling-Zhou" },
+  { name: "Xueling Zhou", aff: "Dongguan University of Technology, China", area: "Signal Processing", url: "https://www.researchgate.net/profile/Xueling-Zhou" }
 ];
 
 function renderTopics(filter = "all") {
