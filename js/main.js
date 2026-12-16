@@ -113,10 +113,17 @@ function showToast(message) {
 const CFP_SUMMARY = [
   "IEEE CBMS 2027 Special Track: Continual and Adaptive Learning for Biomedical Signals and Medical AI",
   "Focus: Affective BCIs, EEG, and cross-subject/cross-session robustness.",
-  "Paper submission: 20 Jan 2027 | Notification: 5 Mar 2027 | Camera-ready: 15 Mar 2027",
-  "Conference: 23–25 Jun 2027, Rome, Italy.",
+  "Submission deadline: 20 Jan 2027 | Notification: 5 Mar 2027 | Camera-ready: 15 Mar 2027",
+  "IEEE two-column format: Regular papers up to 6 pages; short papers up to 4 pages; poster papers up to 2 pages.",
+  "Conference: 23–25 Jun 2027, Rome, Italy (in person).",
+  "Submission portal: awaiting official announcement (checked 16 Dec 2026).",
+  "Submission updates: https://2027.cbms-conference.org/copia-di-journal-special-issue",
+  "The exact track-selection option will be published once confirmed by the conference organizers.",
   "Track website: https://cbms2027-cal-bci.github.io/",
-  "Official CFP: https://2027.cbms-conference.org/call-for-papers"
+  "Official track listing: https://2027.cbms-conference.org/special-tracks-1",
+  "Official CFP: https://2027.cbms-conference.org/call-for-papers",
+  "Track enquiries: huanglibo@ict.ac.cn",
+  "Dates and submission details are subject to official conference announcements."
 ].join("\n");
 
 function fallbackCopy(text) {
@@ -136,7 +143,7 @@ function fallbackCopy(text) {
     textarea.remove();
     if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
   }
-  showToast(copied ? "CFP summary copied!" : "Copy unavailable. Please copy the track URL from your address bar.");
+  showToast(copied ? "CFP summary copied!" : "Copy unavailable. Use Download CFP to save the call for papers.");
 }
 
 const copyCfpButton = document.getElementById("copyCfpBtn");

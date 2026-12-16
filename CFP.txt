@@ -1,0 +1,90 @@
+CALL FOR PAPERS
+IEEE CBMS 2027 Special Track
+Continual and Adaptive Learning for Biomedical Signals and Medical AI
+
+40th IEEE International Symposium on Computer-Based Medical Systems
+23–25 June 2027 | Rome, Italy | In-person conference
+
+Track website: https://cbms2027-cal-bci.github.io/
+Official track listing: https://2027.cbms-conference.org/special-tracks-1
+
+SCOPE
+
+Biomedical AI systems must remain reliable as patients, recording sessions,
+devices, clinical protocols, and data distributions evolve. This Special Track
+invites original research on continual and adaptive learning for biomedical
+signals and medical AI, with a dedicated focus on affective brain-computer
+interfaces (BCIs), EEG, and cross-subject/cross-session robustness.
+
+We welcome methods and evaluations that address adaptation, forgetting,
+generalization, computational efficiency, and practical clinical reliability.
+
+TOPICS OF INTEREST
+
+- Continual, lifelong, class-incremental, and online learning for biomedical
+  signals and medical AI.
+- Affective BCIs, EEG-based emotion or affect recognition, and adaptive
+  neurotechnology.
+- Cross-subject, cross-session, cross-device, and cross-site adaptation
+  and evaluation.
+- Robust representation learning under inter-patient variability, noisy
+  signals, and limited labels.
+- Concept drift, nonstationarity, knowledge retention, rehearsal,
+  and distillation.
+- Adaptive foundation models and parameter-efficient learning for
+  medical applications.
+- Multimodal learning (EEG, ECG, imaging, clinical data), clinical assistive
+  applications, and occupational workload monitoring.
+- Calibration-efficient, personalized, and online closed-loop evaluations
+  with lightweight models for wearable devices.
+- Uncertainty quantification, selective abstention for safety-critical
+  decisions, explainability, privacy, and clinical validation.
+
+IMPORTANT DATES
+
+Paper submission deadline: 20 January 2027
+Acceptance notification: 5 March 2027
+Camera-ready submission: 15 March 2027
+Conference: 23–25 June 2027
+
+Dates were checked against the official CBMS 2027 website on 16 December 2026.
+Please follow the official conference announcements for any changes.
+
+SUBMISSION
+
+Use the IEEE two-column conference template:
+- Regular papers: up to 6 pages.
+- Short papers: up to 4 pages.
+- Poster papers: up to 2 pages.
+
+IEEE templates: https://www.ieee.org/conferences/publishing/templates.html
+Official CFP: https://2027.cbms-conference.org/call-for-papers
+Submission updates: https://2027.cbms-conference.org/copia-di-journal-special-issue
+
+As of 16 December 2026, the official submission page displays "Coming Soon".
+The submission portal link and exact track-selection instructions will be
+published after confirmation by the conference organizers. Prepare your
+manuscript now and check the official submission page for opening information.
+
+Submissions must be original and must not be under review elsewhere. Follow
+the official CFP for research-ethics and publication requirements. At least
+one author of each accepted contribution is expected to register and present
+in person.
+
+SPECIAL TRACK ORGANIZERS
+
+- Libo Huang — Institute of Computing Technology, Chinese Academy of Sciences,
+  China; huanglibo@ict.ac.cn
+- Wing-Kuen Ling — Tsientang Institute for Advanced Study, China;
+  wkling@tias.ac.cn
+- Daniele Lozzi — University of L'Aquila, Italy; daniele.lozzi@univaq.it
+- Alessio Fagioli — UniCamillus, Italy; alessiofagioli@unicamillus.org
+- Alicia Merayo Corcoba — Universidad de León, Spain; amerc@unileon.es
+
+CONTACT
+
+Track scope and topics: huanglibo@ict.ac.cn
+Conference and submission-system enquiries: contact@cbms-conference.org
+
+The complete organizing team and Program Committee are available on the
+track website: https://cbms2027-cal-bci.github.io/

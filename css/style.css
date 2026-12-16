@@ -134,6 +134,8 @@ ul { list-style: none; }
   max-width: 56ch;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.track-listing { margin: -8px 0 20px; color: var(--soft); font-size: 0.9rem; }
+.track-listing a, .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -199,7 +201,7 @@ ul { list-style: none; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--soft);
-  padding: 10px 4px 2px;
+  /* padding: 10px 4px 2px; */
 }
 .pillars-row {
   display: grid;
@@ -351,6 +353,28 @@ ul { list-style: none; }
 .pc-item .aff { color: var(--soft); font-size: 0.82rem; }
 .pc-item .area { color: var(--accent); font-size: 0.76rem; margin-top: 4px; font-weight: 600; }
 
+/* Submission information and author contacts */
+.submission-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 24px;
+  margin: 24px 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.submission-notice h3 { font-size: 1.05rem; line-height: 1.4; margin-bottom: 8px; }
+.submission-notice p { color: var(--soft); max-width: 76ch; font-size: 1rem; }
+.submission-notice .btn { flex: none; justify-content: center; text-align: center; }
+.spec-box .text-link { display: inline-block; margin-top: 10px; font-size: 0.9rem; }
+.submission-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-size: 0.95rem; }
+.submission-footnote { color: var(--soft); font-size: 0.9rem; margin-top: 16px; max-width: 100ch; }
+.contact-card { min-width: 0; }
+.contact-card p { font-size: 1rem; }
+.contact-email { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
 /* Footer */
 .foot { border-top: 1px solid var(--rule); padding: 36px 0; background: var(--surface); font-size: 0.88rem; color: var(--soft); }
 .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -409,6 +433,7 @@ ul { list-style: none; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 960px) {
+  .submission-notice { flex-direction: column; align-items: flex-start; }
   .top-bar { position: static; }
   .top-bar.nav-ready { position: sticky; }
   .hero-grid, .scope-grid { grid-template-columns: 1fr; }
@@ -422,6 +447,8 @@ ul { list-style: none; }
   .top-inner.nav-ready .nav-links.open { display: flex; }
 }
 @media (max-width: 600px) {
+  .submission-notice { padding: 20px; gap: 16px; }
+  .submission-notice .btn { width: 100%; }
   .brand { font-size: 0.92rem; gap: 8px; }
   .brand span { font-size: 0.76rem; }
   .brand-glyph { width: 28px; }
