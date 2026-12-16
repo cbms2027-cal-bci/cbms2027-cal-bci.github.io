@@ -162,3 +162,47 @@ if (copyCfpButton) {
   });
   copyCfpButton.hidden = false;
 }
+
+// 自动更新日期卡片状态
+(() => {
+  const cards = [
+    ...document.querySelectorAll("#dates .date-card[data-end]")
+  ];
+  if (!cards.length) return;
+
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  });
+
+  function updateDateCards() {
+    const parts = Object.fromEntries(
+      formatter.formatToParts(new Date())
+        .map(({ type, value }) => [type, value])
+    );
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+
+    // 第一个日期尚未过去的节点标绿
+    const current = cards.find(card => today <= card.dataset.end);
+
+    cards.forEach(card => {
+      card.classList.toggle("is-past", today > card.dataset.end);
+      card.classList.toggle("is-current", card === current);
+
+      if (card === current) {
+        card.setAttribute("aria-current", "step");
+      } else {
+        card.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  updateDateCards();
+  setInterval(updateDateCards, 60000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateDateCards();
+  });
+})();

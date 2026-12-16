@@ -7,14 +7,15 @@
   --soft: #4b4f58;
   --muted: #6b7280;
   --rule: rgba(16, 18, 22, 0.16);
-  --accent: #2136f5;
+  --accent: #b83a2d;
   --accent-2: #b83a2d;
   --accent-3: #d99b26;
   --accent-4: #2c5f4e;
-  --accent-soft: rgba(33, 54, 245, 0.08);
-  --btn-bg: #101216;
+  /* --accent-soft: rgba(33, 54, 245, 0.08); */
+  --accent-soft: #f4f0e5;
+  --btn-bg: #b83a2d;
   --btn-fg: #ffffff;
-  --btn-hover: #2136f5;
+  --btn-hover: #b83a2d;
   --serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -457,4 +458,27 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 已过日期：灰色、删除线 */
+#dates .date-card.is-past {
+  background: #f3f4f6;
+}
+
+#dates .date-card.is-past .date-label,
+#dates .date-card.is-past .date-val {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+/* 当前待完成节点：绿色强调 */
+#dates .date-card.is-current {
+  background: #fdeae8;
+  border: 1px solid #b83a2d;
+  border-top: 4px solid #b83a2d;
+}
+
+#dates .date-card.is-current .date-label,
+#dates .date-card.is-current .date-val {
+  color: #b83a2d;
 }
