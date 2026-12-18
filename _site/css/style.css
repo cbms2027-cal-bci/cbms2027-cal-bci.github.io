@@ -362,9 +362,11 @@ ul { list-style: none; }
   gap: 24px;
   padding: 22px 24px;
   margin: 24px 0;
-  border: 1px solid var(--rule);
+  /* border: 1px solid var(--rule); */
+  border: 1px solid #b83a2d;
   border-radius: var(--radius);
-  background: var(--accent-soft);
+  /* background: var(--accent-soft); */
+  background: #fdeae8;
 }
 .submission-notice h3 { font-size: 1.05rem; line-height: 1.4; margin-bottom: 8px; }
 .submission-notice p { color: var(--soft); max-width: 76ch; font-size: 1rem; }

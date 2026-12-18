@@ -42,29 +42,32 @@ TOPICS OF INTEREST
 
 IMPORTANT DATES
 
-Paper submission deadline: 20 January 2027
+Paper submission deadline: 20 January 2027, 23:59 Anywhere on Earth (AoE)
 Acceptance notification: 5 March 2027
 Camera-ready submission: 15 March 2027
 Conference: 23–25 June 2027
 
-Dates were checked against the official CBMS 2027 website on 16 December 2026.
+Dates were checked against the official CBMS 2027 website on 17 December 2026.
 Please follow the official conference announcements for any changes.
 
 SUBMISSION
 
-Use the IEEE two-column conference template:
-- Regular papers: up to 6 pages.
+All manuscripts must be written in English, formatted using the IEEE two-column
+conference template, and submitted in PDF format via EasyChair:
+- Regular papers: up to 6 pages (maximum 2 additional pages with an extra fee).
 - Short papers: up to 4 pages.
 - Poster papers: up to 2 pages.
 
+CBMS 2027 uses a single-anonymous review process: authors' names and
+affiliations must be included in the submitted manuscript.
+
 IEEE templates: https://www.ieee.org/conferences/publishing/templates.html
 Official CFP: https://2027.cbms-conference.org/call-for-papers
-Submission updates: https://2027.cbms-conference.org/copia-di-journal-special-issue
+Submission portal: https://2027.cbms-conference.org/copia-di-journal-special-issue
 
-As of 16 December 2026, the official submission page displays "Coming Soon".
-The submission portal link and exact track-selection instructions will be
-published after confirmation by the conference organizers. Prepare your
-manuscript now and check the official submission page for opening information.
+When submitting in EasyChair, select the Special Track:
+"Continual and Adaptive Learning for Biomedical Signals and Medical AI".
+Retain your submission ID after completing the submission.
 
 Submissions must be original and must not be under review elsewhere. Follow
 the official CFP for research-ethics and publication requirements. At least
